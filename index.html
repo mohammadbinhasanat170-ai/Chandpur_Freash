@@ -1,0 +1,363 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071923">
+<title>Chandpur Fresh | Fresh Seafood</title>
+<meta name="description" content="Discover fresh seafood and quality fish at Chandpur Fresh.">
+<style>
+:root {
+  --navy:#071923;
+  --navy2:#102b38;
+  --gold:#e8b85c;
+  --cream:#f8f6ef;
+  --white:#fff;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+body {
+  font-family:Arial,sans-serif;
+  background:var(--cream);
+  color:var(--navy);
+}
+header {
+  background:var(--navy);
+  color:white;
+  padding:18px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.logo {font-size:23px;font-weight:800}
+.logo span {color:var(--gold)}
+nav {display:flex;gap:22px;align-items:center}
+nav a {color:white;text-decoration:none;font-size:14px}
+.cart-button {
+  background:var(--gold);
+  color:var(--navy);
+  border:0;
+  padding:11px 17px;
+  border-radius:30px;
+  font-weight:bold;
+}
+.hero {
+  background:linear-gradient(90deg,rgba(4,19,27,.9),rgba(4,19,27,.35)),
+  url('https://images.unsplash.com/photo-1510130387422-82bed34b37e9?w=1400') center/cover;
+  min-height:480px;
+  display:flex;
+  align-items:center;
+  padding:60px 8%;
+  color:white;
+}
+.hero-content {max-width:550px}
+.eyebrow {
+  color:var(--gold);
+  letter-spacing:3px;
+  font-size:12px;
+  font-weight:bold;
+}
+.hero h1 {
+  font-size:clamp(42px,8vw,68px);
+  line-height:1.08;
+  margin:18px 0;
+}
+.hero p {line-height:1.8;color:#e2e7e9}
+.primary {
+  display:inline-block;
+  margin-top:25px;
+  background:var(--gold);
+  color:var(--navy);
+  padding:15px 24px;
+  border-radius:5px;
+  text-decoration:none;
+  font-weight:bold;
+}
+section {padding:65px 7%}
+.section-heading {margin-bottom:30px}
+.section-heading h2 {font-size:32px;margin-bottom:10px}
+.section-heading p {color:#69777d}
+.filters {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:30px;
+}
+.filter {
+  padding:10px 18px;
+  border:1px solid #ccd2d2;
+  border-radius:25px;
+  background:white;
+  color:var(--navy);
+}
+.filter.active {background:var(--navy);color:white}
+.products {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:22px;
+}
+.product {
+  background:white;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 5px 20px #102b3810;
+}
+.product img {
+  width:100%;
+  height:190px;
+  object-fit:cover;
+}
+.product-info {padding:18px}
+.product-info h3 {margin-bottom:8px}
+.product-info p {color:#718087;font-size:13px}
+.price {color:#a67822;font-size:19px;font-weight:bold;margin:15px 0}
+.add {
+  width:100%;
+  background:var(--navy);
+  color:white;
+  padding:12px;
+  border:0;
+  border-radius:5px;
+  font-weight:bold;
+}
+.add:active {background:#244b5b}
+.about {
+  background:var(--navy);
+  color:white;
+  text-align:center;
+}
+.about p {
+  max-width:650px;
+  margin:15px auto;
+  line-height:1.8;
+  color:#d2dcdf;
+}
+.cart {
+  background:white;
+  border-radius:12px;
+  padding:22px;
+  max-width:700px;
+  margin:auto;
+}
+.cart-row {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:13px 0;
+  border-bottom:1px solid #eee;
+}
+.cart-row button {padding:5px 10px}
+.checkout {
+  width:100%;
+  padding:15px;
+  margin-top:18px;
+  background:#16834c;
+  color:white;
+  border:0;
+  border-radius:6px;
+  font-weight:bold;
+}
+input,textarea {
+  width:100%;
+  padding:13px;
+  margin-top:10px;
+  border:1px solid #ccd2d2;
+  border-radius:5px;
+  font:inherit;
+}
+footer {
+  background:#041017;
+  color:white;
+  text-align:center;
+  padding:30px;
+  line-height:2;
+}
+@media(max-width:600px) {
+  nav a {display:none}
+  .hero {min-height:420px}
+  section {padding:48px 5%}
+  .products {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .product img {height:135px}
+  .product-info {padding:12px}
+  .product-info h3 {font-size:15px}
+  .price {font-size:16px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">CHANDPUR <span>FRESH.</span></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#shop">Shop</a>
+    <a href="#about">About</a>
+    <button class="cart-button" onclick="document.querySelector('#cart').scrollIntoView()">
+      Cart (<span id="count">0</span>)
+    </button>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">FRESH FROM THE WATER</div>
+    <h1>Experience the Taste of Freshness.</h1>
+    <p>Discover quality seafood, carefully selected for your table. Freshness and quality are at the heart of everything we do.</p>
+    <a href="#shop" class="primary">Explore Our Collection →</a>
+  </div>
+</section>
+
+<section id="shop">
+  <div class="section-heading">
+    <div class="eyebrow">OUR COLLECTION</div>
+    <h2>Explore Fresh Seafood</h2>
+    <p>Discover our featured seafood collection.</p>
+  </div>
+
+  <div class="filters">
+    <button class="filter active" onclick="filterProducts('All',this)">All</button>
+    <button class="filter" onclick="filterProducts('Hilsha',this)">Hilsha</button>
+    <button class="filter" onclick="filterProducts('Fresh Fish',this)">Fresh Fish</button>
+  </div>
+
+  <div class="products" id="products"></div>
+</section>
+
+<section class="about" id="about">
+  <div class="eyebrow">OUR PROMISE</div>
+  <h2>Quality You Can Trust.</h2>
+  <p>Chandpur Fresh is a demonstration seafood store concept inspired by the rich fishing heritage of Chandpur, Bangladesh.</p>
+</section>
+
+<section id="cart">
+  <div class="section-heading">
+    <h2>Your Shopping Cart</h2>
+    <p>Review your selected products.</p>
+  </div>
+  <div class="cart">
+    <div id="cart-items">Your cart is empty.</div>
+    <h3 style="margin-top:20px">Total: ৳<span id="total">0</span></h3>
+
+    <h3 style="margin-top:25px">Delivery Information</h3>
+    <form id="checkout-form">
+      <input id="customer" placeholder="Your full name" required>
+      <input id="phone" type="tel" placeholder="Your phone number" required>
+      <textarea id="address" placeholder="Your delivery address" required></textarea>
+      <button class="checkout" type="submit">Continue to WhatsApp</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <h3>CHANDPUR FRESH.</h3>
+  <p>Freshness. Quality. Trust.</p>
+  <p>© 2026 Chandpur Fresh — Demonstration Project</p>
+</footer>
+
+<script>
+const products = [
+ {id:1,name:"Premium Hilsha",category:"Hilsha",price:1200,img:"https://images.unsplash.com/photo-1510130387422-82bed34b37e9?w=600"},
+ {id:2,name:"Fresh River Fish",category:"Fresh Fish",price:450,img:"https://images.unsplash.com/photo-1535399831218-d5bd36d1a6b3?w=600"},
+ {id:3,name:"Fresh Seafood",category:"Fresh Fish",price:650,img:"https://images.unsplash.com/photo-1559737558-2f5a35f4523b?w=600"},
+ {id:4,name:"Hilsha Special",category:"Hilsha",price:1500,img:"https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=600"}
+];
+
+let cart = JSON.parse(localStorage.getItem("cf-cart") || "[]");
+
+function saveCart() {
+ localStorage.setItem("cf-cart",JSON.stringify(cart));
+ renderCart();
+}
+
+function renderProducts(category="All") {
+ const list = products.filter(p=>category==="All" || p.category===category);
+ document.getElementById("products").innerHTML = list.map(p=>`
+ <article class="product">
+  <img src="${p.img}" alt="${p.name}" loading="lazy">
+  <div class="product-info">
+   <h3>${p.name}</h3>
+   <p>${p.category}</p>
+   <div class="price">৳${p.price.toLocaleString("en-BD")}</div>
+   <button class="add" onclick="addToCart(${p.id})">Add to Cart</button>
+  </div>
+ </article>`).join("");
+}
+
+function filterProducts(category,button) {
+ document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ renderProducts(category);
+}
+
+function addToCart(id) {
+ const item=cart.find(p=>p.id===id);
+ if(item) item.qty++;
+ else cart.push({...products.find(p=>p.id===id),qty:1});
+ saveCart();
+}
+
+function changeQty(id,amount) {
+ const item=cart.find(p=>p.id===id);
+ if(!item)return;
+ item.qty+=amount;
+ cart=cart.filter(p=>p.qty>0);
+ saveCart();
+}
+
+function renderCart() {
+ const container=document.getElementById("cart-items");
+ document.getElementById("count").textContent=cart.reduce((s,p)=>s+p.qty,0);
+ document.getElementById("total").textContent=cart.reduce((s,p)=>s+p.price*p.qty,0).toLocaleString("en-BD");
+
+ if(!cart.length) {
+  container.textContent="Your cart is empty.";
+  return;
+ }
+
+ container.innerHTML=cart.map(p=>`
+ <div class="cart-row">
+  <div><strong>${p.name}</strong><br>৳${p.price} × ${p.qty}</div>
+  <div>
+   <button type="button" onclick="changeQty(${p.id},-1)">−</button>
+   <button type="button" onclick="changeQty(${p.id},1)">+</button>
+  </div>
+ </div>`).join("");
+}
+
+document.getElementById("checkout-form").addEventListener("submit",function(e) {
+ e.preventDefault();
+ if(!cart.length) {
+  alert("Please add products to your cart first.");
+  return;
+ }
+
+ const name=document.getElementById("customer").value.trim();
+ const phone=document.getElementById("phone").value.trim();
+ const address=document.getElementById("address").value.trim();
+
+ const items=cart.map(p=>`${p.name} x ${p.qty} = Tk ${p.price*p.qty}`).join("\n");
+ const total=cart.reduce((s,p)=>s+p.price*p.qty,0);
+
+ const message=`CHANDPUR FRESH - ORDER REQUEST\n\nCustomer: ${name}\nPhone: ${phone}\nAddress: ${address}\n\nProducts:\n${items}\n\nTotal: Tk ${total}\n\nPlease confirm availability and delivery details.`;
+
+ // Replace with the business's authorized WhatsApp number.
+ const whatsappNumber="8801XXXXXXXXX";
+
+ if(!/^8801\d{9}$/.test(whatsappNumber)) {
+  alert("Demo checkout: configure the business WhatsApp number before using this feature.");
+  return;
+ }
+
+ window.open("https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(message),"_blank");
+});
+
+renderProducts();
+renderCart();
+</script>
+</body>
+</html>
